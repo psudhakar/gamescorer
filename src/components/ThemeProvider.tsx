@@ -48,7 +48,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     } else {
       document.documentElement.classList.remove("dark")
     }
-    console.log("Theme toggled to:", newTheme)
   }
 
   return (

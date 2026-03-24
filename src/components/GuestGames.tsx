@@ -21,10 +21,12 @@ interface GameCardProps {
 
 function GameCard({ game, userId }: GameCardProps) {
   const playerNames = game.players.map((p: any) => p.player?.name || p.player?.id)
-  const typeConfig = {
+  const gameType = game.gameType as string
+  const typeConfigMap: Record<string, { icon: string; color: string; label: string }> = {
     "trump": { icon: "🃏", color: "from-blue-400 to-blue-600", label: "Trump" },
     "least-count": { icon: "🎯", color: "from-green-400 to-green-600", label: "Least Count" },
-  }[game.gameType] || { icon: "🃏", color: "from-blue-400 to-blue-600", label: "Trump" }
+  }
+  const typeConfig = typeConfigMap[gameType] || { icon: "🃏", color: "from-blue-400 to-blue-600", label: "Trump" }
 
   const formatDate = (dateStr: string) => {
     const date = new Date(dateStr)

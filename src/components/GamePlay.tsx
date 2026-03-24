@@ -162,10 +162,10 @@ export default function GamePlay({ game, isGuest = false }: { game: Game; isGues
             return {
               id: `gp-${Date.now()}-${playerId}`,
               playerId,
-              player: gp?.player,
+              player: gp!.player,
               score: 0
             }
-          })
+          }).filter((gp): gp is { id: string; playerId: string; player: Player; score: number } => gp.player !== undefined)
         }
         const updatedGame = {
           ...currentGame,
@@ -271,8 +271,8 @@ export default function GamePlay({ game, isGuest = false }: { game: Game; isGues
             predictions: Object.entries(data.predictions).map(([gpId, pred]) => ({ gamePlayerId: gpId, prediction: pred as number })),
             actualResults: Object.entries(data.actualWins).map(([gpId, wins]) => {
               const pred = data.predictions[gpId] || 0
-              const actualWins = wins as number | null
-              const score = actualWins !== null && pred === actualWins ? (pred === 0 ? 10 : pred * 10) : 0
+              const actualWins = wins as number
+              const score = pred === actualWins ? (pred === 0 ? 10 : pred * 10) : 0
               return { gamePlayerId: gpId, actualWins, score }
             })
           }

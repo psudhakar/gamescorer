@@ -94,7 +94,6 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => {
-                console.log("Toggle clicked, current theme:", theme)
                 toggleTheme()
               }}
               className="p-2.5 bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 rounded-xl transition-all duration-200 text-gray-700 dark:text-blue-200 hover:text-gray-900 dark:hover:text-white"

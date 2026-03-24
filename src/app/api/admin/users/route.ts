@@ -20,8 +20,7 @@ async function isAdminUser() {
     })
     
     return user?.isAdmin ?? false
-  } catch (e) {
-    console.error("isAdminUser error:", e)
+  } catch {
     return false
   }
 }

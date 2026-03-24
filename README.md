@@ -1,15 +1,21 @@
 # Trump Game Scorer
 
-A web application to track scores for the Trump card game. Built with Next.js, Prisma, and SQLite.
+A web application to track scores for card games. Built with Next.js, Prisma, SQLite, and React Query.
 
 ## Features
 
+- **Game Types**: Support for Trump and Least Count games
+  - **Trump**: 12 rounds with different trump suits (Spade → Heart → Diamond → Clover)
+  - **Least Count**: 7 rounds, lowest total score wins
 - **Game Management**: Create and track multiple game sessions
-- **Round Scoring**: 12 rounds with different trump suits (Spade → Heart → Diamond → Clover)
+- **Round Scoring**: Track predictions and actual wins for each round
 - **Player Tracking**: Add players and track individual scores
 - **Team/Group Play**: Form flexible teams for group games
 - **Leaderboard**: View all-time player rankings
 - **Game History**: Review past games and results
+- **Admin Dashboard**: Manage games, players, and view statistics (`/admin`)
+- **Guest Play**: Play without authentication
+- **Theme Toggle**: Dark/Light mode support
 - **Google OAuth**: Secure login with Google
 
 ## Prerequisites
@@ -104,6 +110,8 @@ Ensure `BETTER_AUTH_SECRET` is set and `BETTER_AUTH_URL` matches your local URL 
 
 ## Game Rules
 
+### Trump
+
 1. Each game has 12 rounds
 2. Round 1: 12 cards dealt, Spade is trump
 3. Round 2: 11 cards dealt, Heart is trump
@@ -112,10 +120,21 @@ Ensure `BETTER_AUTH_SECRET` is set and `BETTER_AUTH_URL` matches your local URL 
 6. **Important**: Sum of predictions cannot equal the number of cards dealt
 7. Score = prediction × 10 (only if prediction matches actual wins)
 
+### Least Count
+
+1. Each game has 7 rounds
+2. All 7 cards are dealt each round
+3. Each player predicts how many "sets" they'll win
+4. **Important**: Sum of predictions cannot equal the number of cards dealt
+5. Score = prediction × 10 (only if prediction matches actual wins)
+6. Players accumulate points each round
+7. **Lowest total score wins**
+
 ## Tech Stack
 
-- **Framework**: Next.js 16 (App Router)
+- **Framework**: Next.js 16.2.1 (App Router)
 - **Database**: SQLite with Prisma ORM
+- **Data Fetching**: TanStack React Query
 - **Auth**: Better Auth with Google OAuth
 - **Styling**: Tailwind CSS
 - **Icons**: Lucide React
@@ -127,6 +146,10 @@ src/
 ├── app/              # Next.js app router pages
 │   ├── api/          # API routes
 │   ├── games/        # Game management pages
+│   │   └── new/      # New game creation
+│   │       ├── trump/       # Trump game creation
+│   │       └── least-count/ # Least Count game creation
+│   ├── admin/        # Admin dashboard
 │   ├── players/      # Player management
 │   ├── history/      # Game history
 │   └── leaderboard/  # Rankings
@@ -134,3 +157,16 @@ src/
 ├── lib/             # Utilities and configurations
 └── types/           # TypeScript types
 ```
+
+## Routes
+
+| Path | Description |
+|------|-------------|
+| `/` | Home page |
+| `/games` | List of games |
+| `/games/new/trump` | Create new Trump game |
+| `/games/new/least-count` | Create new Least Count game |
+| `/games/[id]` | View/manage specific game |
+| `/history` | Game history |
+| `/leaderboard` | Player rankings |
+| `/admin` | Admin dashboard |

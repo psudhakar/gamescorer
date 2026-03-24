@@ -18,7 +18,6 @@ export default function DeleteButton({ gameId, completed, createdById, userId }:
   const canDelete = !completed && userId && (!createdById || createdById === userId)
 
   if (!canDelete) {
-    console.log("DeleteButton hidden:", { completed, userId, createdById, canDelete })
     return null
   }
 

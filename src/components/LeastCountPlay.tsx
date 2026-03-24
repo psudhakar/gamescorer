@@ -156,10 +156,10 @@ export default function LeastCountPlay({ game, gameType: propGameType, isGuest =
             return {
               id: `gp-${Date.now()}-${playerId}`,
               playerId,
-              player: gp?.player,
+              player: gp!.player,
               score: 0
             }
-          })
+          }).filter((gp): gp is { id: string; playerId: string; player: Player; score: number } => gp.player !== undefined)
         }
         const updatedGame = {
           ...currentGame,
@@ -246,7 +246,7 @@ export default function LeastCountPlay({ game, gameType: propGameType, isGuest =
             pointsPerCount: 1,
             counts: Object.entries(counts).map(([gpId, count]) => {
               const score = count as number
-              return { gamePlayerId: gpId, count, score }
+              return { id: `rc-${roundNum}-${gpId}`, gamePlayerId: gpId, count, score }
             })
           }
           if (existingRound) {
