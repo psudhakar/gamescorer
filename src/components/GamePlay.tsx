@@ -559,21 +559,21 @@ export default function GamePlay({ game, isGuest = false }: { game: Game; isGues
               No rounds yet. Click "Start Round 1" to begin.
             </p>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
               <table className="w-full min-w-[600px]">
                 <thead>
                   <tr className="border-b-2 border-gray-200 dark:border-white/20">
-                    <th className="text-left py-3 px-3 text-sm font-bold text-gray-700 dark:text-gray-200 sticky left-0 bg-white dark:bg-slate-800 z-10 w-40">
+                    <th className="text-left py-2 sm:py-3 px-2 sm:px-3 text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-200 sticky left-0 bg-white dark:bg-slate-800 z-10 w-28 sm:w-40">
                       Player
                     </th>
                     {game.rounds.map((round) => (
-                      <th key={round.id} className="text-center py-3 px-2 text-sm font-bold text-gray-700 dark:text-gray-200 min-w-[120px]">
-                        <div>R{round.roundNumber}</div>
-                        <div className="text-xs font-normal text-gray-400">{round.cardsCount} cards</div>
-                        <div className="text-xs font-normal text-purple-500">{round.trumpSuit}</div>
+                      <th key={round.id} className="text-center py-2 sm:py-3 px-1 sm:px-2 text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-200 min-w-[80px] sm:min-w-[120px]">
+                        <div className="text-xs sm:text-sm">R{round.roundNumber}</div>
+                        <div className="text-[10px] sm:text-xs font-normal text-gray-400">{round.cardsCount} cards</div>
+                        <div className="text-[10px] sm:text-xs font-normal text-purple-500 hidden sm:block">{round.trumpSuit}</div>
                       </th>
                     ))}
-                    <th className="text-center py-3 px-3 text-sm font-bold text-gray-700 dark:text-gray-200 sticky right-0 bg-white dark:bg-slate-800 z-10 w-20">
+                    <th className="text-center py-2 sm:py-3 px-2 sm:px-3 text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-200 sticky right-0 bg-white dark:bg-slate-800 z-10 w-16 sm:w-20">
                       Total
                     </th>
                   </tr>
@@ -587,7 +587,7 @@ export default function GamePlay({ game, isGuest = false }: { game: Game; isGues
                     
                     return (
                       <tr key={gp.id} className="border-b border-gray-100 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/5">
-                        <td className="py-3 px-3 text-sm font-medium text-gray-900 dark:text-white sticky left-0 bg-white dark:bg-slate-800 z-10">
+                        <td className="py-2 sm:py-3 px-2 sm:px-3 text-xs sm:text-sm font-medium text-gray-900 dark:text-white sticky left-0 bg-white dark:bg-slate-800 z-10 truncate max-w-[100px] sm:max-w-none">
                           {gp.player.name}
                         </td>
                         {game.rounds.map((round) => {
@@ -595,15 +595,15 @@ export default function GamePlay({ game, isGuest = false }: { game: Game; isGues
                           const score = editableScores[key]
                           
                           return (
-                            <td key={round.id} className="py-2 px-1 text-center">
-                              <div className="space-y-1">
+                            <td key={round.id} className="py-1 sm:py-2 px-0.5 sm:px-1 text-center">
+                              <div className="space-y-0.5 sm:space-y-1">
                                 <input
                                   type="number"
                                   min="0"
                                   max={round.cardsCount}
                                   value={score?.prediction ?? 0}
                                   onChange={(e) => handlePredictionChange(round.roundNumber, gp.id, parseInt(e.target.value) || 0)}
-                                  className="w-14 px-1 py-1 rounded border border-gray-200 dark:border-white/20 bg-white dark:bg-slate-700 text-gray-900 dark:text-white text-center text-sm"
+                                  className="w-10 sm:w-14 px-0.5 sm:px-1 py-0.5 sm:py-1 rounded border border-gray-200 dark:border-white/20 bg-white dark:bg-slate-700 text-gray-900 dark:text-white text-center text-xs sm:text-sm touch-manipulation"
                                   placeholder="Pred"
                                 />
                                 <input
@@ -615,17 +615,17 @@ export default function GamePlay({ game, isGuest = false }: { game: Game; isGues
                                     const val = e.target.value
                                     handleActualWinsChange(round.roundNumber, gp.id, val === "" ? null : parseInt(val) || 0)
                                   }}
-                                  className="w-14 px-1 py-1 rounded border border-gray-200 dark:border-white/20 bg-white dark:bg-slate-700 text-gray-900 dark:text-white text-center text-sm"
+                                  className="w-10 sm:w-14 px-0.5 sm:px-1 py-0.5 sm:py-1 rounded border border-gray-200 dark:border-white/20 bg-white dark:bg-slate-700 text-gray-900 dark:text-white text-center text-xs sm:text-sm touch-manipulation"
                                   placeholder="-"
                                 />
-                                <div className={`text-xs font-bold ${(score?.score ?? 0) > 0 ? "text-green-600 dark:text-green-400" : "text-gray-400"}`}>
+                                <div className={`text-[10px] sm:text-xs font-bold ${(score?.score ?? 0) > 0 ? "text-green-600 dark:text-green-400" : "text-gray-400"}`}>
                                   {(score?.score ?? 0) > 0 ? `+${score.score}` : "-"}
                                 </div>
                               </div>
                             </td>
                           )
                         })}
-                        <td className="py-3 px-3 text-center text-sm font-bold text-gray-900 dark:text-white sticky right-0 bg-white dark:bg-slate-800 z-10">
+                        <td className="py-2 sm:py-3 px-2 sm:px-3 text-center text-xs sm:text-sm font-bold text-gray-900 dark:text-white sticky right-0 bg-white dark:bg-slate-800 z-10">
                           {totalScore}
                         </td>
                       </tr>

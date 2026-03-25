@@ -103,7 +103,7 @@ export default function Header() {
             </button>
 
             {!isPending && session && (
-              <div className="hidden sm:flex items-center gap-3">
+              <div className="hidden md:flex items-center gap-3">
                 <div className="flex items-center gap-2">
                   {userImage ? (
                     <img
@@ -150,6 +150,25 @@ export default function Header() {
 
         {mobileMenuOpen && (
           <nav className="lg:hidden pb-4 space-y-1 animate-in fade-in slide-in-from-top-2 duration-200">
+            {session && (
+              <div className="flex items-center gap-3 px-4 py-3 bg-gray-50 dark:bg-white/5 rounded-xl mb-2">
+                {userImage ? (
+                  <img
+                    src={userImage}
+                    alt={userName || "User"}
+                    className="w-9 h-9 rounded-xl border-2 border-blue-400/50 dark:border-blue-500/50 object-cover"
+                  />
+                ) : (
+                  <div className="w-9 h-9 bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl flex items-center justify-center font-bold text-white text-sm">
+                    {userName ? userName.charAt(0).toUpperCase() : "?"}
+                  </div>
+                )}
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{userName}</p>
+                  <p className="text-xs text-gray-500 dark:text-blue-300/60 truncate">{userEmail}</p>
+                </div>
+              </div>
+            )}
             {navItems.map((item) => {
               const Icon = item.icon
               const isActive = pathname === item.href
@@ -182,6 +201,20 @@ export default function Header() {
                 <Shield className="w-5 h-5" />
                 Admin
               </Link>
+            )}
+            {session && (
+              <button
+                onClick={() => {
+                  handleSignOut()
+                  setMobileMenuOpen(false)
+                }}
+                className="flex items-center gap-3 px-4 py-3 w-full text-left rounded-xl transition-all duration-200 text-gray-600 dark:text-blue-200/80 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                Sign out
+              </button>
             )}
           </nav>
         )}

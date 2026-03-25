@@ -546,20 +546,20 @@ export default function LeastCountPlay({ game, gameType: propGameType, isGuest =
               No rounds yet. Click &quot;Start Scoring Round 1&quot; to begin.
             </p>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
               <table className="w-full min-w-[600px]">
                 <thead>
                   <tr className="border-b-2 border-gray-200 dark:border-white/20">
-                    <th className="text-left py-3 px-3 text-sm font-bold text-gray-700 dark:text-gray-200 sticky left-0 bg-white dark:bg-slate-800 z-10 w-40">
+                    <th className="text-left py-2 sm:py-3 px-2 sm:px-3 text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-200 sticky left-0 bg-white dark:bg-slate-800 z-10 w-28 sm:w-40">
                       Player
                     </th>
                     {game.rounds.map((round) => (
-                      <th key={round.id} className="text-center py-3 px-2 text-sm font-bold text-gray-700 dark:text-gray-200 min-w-[80px]">
-                        <div>R{round.roundNumber}</div>
-                        <div className="text-xs font-normal text-gray-400">{round.pointsPerCount}pt</div>
+                      <th key={round.id} className="text-center py-2 sm:py-3 px-1 sm:px-2 text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-200 min-w-[60px] sm:min-w-[80px]">
+                        <div className="text-xs sm:text-sm">R{round.roundNumber}</div>
+                        <div className="text-[10px] sm:text-xs font-normal text-gray-400">{round.pointsPerCount}pt</div>
                       </th>
                     ))}
-                    <th className="text-center py-3 px-3 text-sm font-bold text-gray-700 dark:text-gray-200 bg-green-50 dark:bg-green-500/20 min-w-[80px]">
+                    <th className="text-center py-2 sm:py-3 px-2 sm:px-3 text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-200 bg-green-50 dark:bg-green-500/20 min-w-[60px] sm:min-w-[80px]">
                       Total
                     </th>
                   </tr>
@@ -573,20 +573,20 @@ export default function LeastCountPlay({ game, gameType: propGameType, isGuest =
                     
                     return (
                       <tr key={gp.id} className="border-b border-gray-100 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/5">
-                        <td className="py-2 px-3 text-gray-900 dark:text-white font-medium sticky left-0 bg-white dark:bg-slate-800 z-10">
+                        <td className="py-2 sm:py-3 px-2 sm:px-3 text-xs sm:text-sm text-gray-900 dark:text-white font-medium sticky left-0 bg-white dark:bg-slate-800 z-10 truncate max-w-[100px] sm:max-w-none">
                           {gp.player.name}
                         </td>
                         {game.rounds.map((round) => {
                           const score = getScore(round.roundNumber, gp.id)
                           return (
-                            <td key={round.id} className="py-2 px-2 text-center">
+                            <td key={round.id} className="py-1 sm:py-2 px-0.5 sm:px-2 text-center">
                               <input
                                 type="number"
                                 min="0"
                                 value={score.count}
                                 onChange={(e) => handleScoreChange(round.roundNumber, gp.id, parseInt(e.target.value) || 0)}
                                 disabled={game.completed}
-                                className={`w-14 px-2 py-1.5 rounded-lg border text-center text-sm transition-all ${
+                                className={`w-10 sm:w-14 px-1 sm:px-2 py-0.5 sm:py-1.5 rounded-lg border text-center text-xs sm:text-sm transition-all touch-manipulation ${
                                   score.hasChanges
                                     ? "border-amber-400 bg-amber-50 dark:bg-amber-500/20"
                                     : "border-gray-200 dark:border-white/20 bg-white dark:bg-slate-700"
@@ -595,8 +595,8 @@ export default function LeastCountPlay({ game, gameType: propGameType, isGuest =
                             </td>
                           )
                         })}
-                        <td className="py-2 px-3 text-center bg-green-50 dark:bg-green-500/10">
-                          <span className={`font-bold text-lg ${
+                        <td className="py-2 sm:py-3 px-2 sm:px-3 text-center bg-green-50 dark:bg-green-500/10">
+                          <span className={`font-bold text-base sm:text-lg ${
                             gp.totalScore === lowestScore && lowestScore > 0
                               ? "text-green-600 dark:text-green-400"
                               : "text-gray-700 dark:text-gray-200"
@@ -611,7 +611,7 @@ export default function LeastCountPlay({ game, gameType: propGameType, isGuest =
                 {hasTeams && (
                   <tfoot>
                     <tr className="border-t-2 border-purple-200 dark:border-purple-500/30 bg-purple-50 dark:bg-purple-500/10">
-                      <td className="py-2 px-3 font-bold text-gray-700 dark:text-purple-200 sticky left-0 bg-purple-50 dark:bg-purple-500/10 z-10">
+                      <td className="py-2 px-2 sm:px-3 font-bold text-gray-700 dark:text-purple-200 sticky left-0 bg-purple-50 dark:bg-purple-500/10 z-10 text-xs sm:text-sm">
                         Teams Total
                       </td>
                       {game.rounds.map((round) => {
@@ -620,15 +620,15 @@ export default function LeastCountPlay({ game, gameType: propGameType, isGuest =
                           return sum + score.score
                         }, 0)
                         return (
-                          <td key={round.id} className="py-2 px-2 text-center">
-                            <span className="font-semibold text-purple-600 dark:text-purple-300">
+                          <td key={round.id} className="py-2 px-1 sm:px-2 text-center">
+                            <span className="font-semibold text-purple-600 dark:text-purple-300 text-xs sm:text-sm">
                               {roundTotal}
                             </span>
                           </td>
                         )
                       })}
-                      <td className="py-2 px-3 text-center">
-                        <span className="font-bold text-purple-600 dark:text-purple-300">
+                      <td className="py-2 px-2 sm:px-3 text-center">
+                        <span className="font-bold text-purple-600 dark:text-purple-300 text-xs sm:text-sm">
                           {teamScores.reduce((sum, t) => sum + t.totalScore, 0)}
                         </span>
                       </td>
